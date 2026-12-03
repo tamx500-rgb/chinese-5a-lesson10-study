@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>國語五上第十課《山中寄情》・詩人的動態牆學習單</title>
   <style>
     :root {
@@ -37,14 +37,14 @@
     }
 
     body {
-      padding: 16px;
+      padding: 14px 16px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
     }
 
-    /* ===== 頂部控制工具列（僅螢幕顯示） ===== */
+    /* ===== 頂部精簡工具列（僅螢幕顯示） ===== */
     .toolbar {
       width: 100%;
       max-width: 1120px;
@@ -52,7 +52,7 @@
       border: 1px solid var(--border-soft);
       border-radius: 14px;
       padding: 10px 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -65,14 +65,14 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .toolbar-label {
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-muted);
-      margin-right: 4px;
+      margin-right: 2px;
     }
 
     .btn {
@@ -81,12 +81,12 @@
       background: #fbfaf7;
       color: var(--ink-main);
       font-family: var(--font-sans);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -95,6 +95,14 @@
 
     .btn:hover {
       background: #f0ebe1;
+    }
+
+    .btn:focus-visible,
+    .mini-btn:focus-visible,
+    .swatch:focus-visible,
+    .chip-suggest:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
     }
 
     .btn.active {
@@ -119,19 +127,14 @@
       border-color: #b87a24;
     }
 
-    .btn-mode.active {
-      background: var(--accent-warm);
-      border-color: var(--accent-warm);
+    .btn-capture {
+      background: #e9f3fb;
+      color: #1f5a8a;
+      border-color: #bdd9ee;
     }
 
-    .btn-primary {
-      background: #2c2a29;
-      color: #ffffff;
-      border-color: #2c2a29;
-    }
-
-    .btn-primary:hover {
-      background: #44413f;
+    .btn-capture:hover {
+      background: #d8eaf8;
     }
 
     .btn-danger {
@@ -144,23 +147,105 @@
       background: #fae8e6;
     }
 
-    /* ===== 主學習單卡片（橫式矩形 1120x700 比例） ===== */
+    .btn-subtle {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      padding: 4px 8px;
+    }
+
+    .btn-subtle:hover {
+      background: #f3efe6;
+      color: var(--ink-main);
+    }
+
+    /* ===== 示範模式橫幅提示 ===== */
+    .demo-banner {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      background: #fff6df;
+      border: 1.5px solid #e6c473;
+      color: #784c0e;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    body.is-demo .demo-banner {
+      display: flex;
+    }
+
+    /* ===== 截圖模式浮動提示（自動淡出 + 不遮擋學習單） ===== */
+    .capture-bar {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      margin-bottom: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    body.capture-mode .capture-bar {
+      display: flex;
+    }
+
+    body.capture-mode .toolbar,
+    body.capture-mode .canvas-tools,
+    body.capture-mode .tag-bank,
+    body.capture-mode .canvas-guide,
+    body.capture-mode .student-reset-btn,
+    body.capture-mode .teacher-print-btn,
+    body.capture-mode .overflow-warn {
+      display: none !important;
+    }
+
+    body.capture-mode .lined-textarea::placeholder,
+    body.capture-mode .tag-input::placeholder {
+      color: transparent !important;
+    }
+
+    .capture-hint-pill {
+      background: rgba(44, 42, 41, 0.82);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: opacity 0.4s ease;
+    }
+
+    .capture-hint-pill.faded {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===== 主學習單卡片（橫式矩形） ===== */
     .worksheet-sheet {
       width: 100%;
       max-width: 1120px;
-      min-height: 700px;
+      min-height: 690px;
       background: var(--card-bg);
       border: 1.5px solid #d9d1c5;
       border-radius: 18px;
       box-shadow: 0 8px 28px rgba(44, 42, 41, 0.08);
-      padding: 18px 22px 20px;
+      padding: 16px 22px 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       position: relative;
     }
 
-    /* 頂部資訊條 */
     .sheet-header {
       display: flex;
       flex-wrap: wrap;
@@ -205,7 +290,7 @@
     .student-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 15px;
       font-weight: 600;
       color: var(--ink-main);
@@ -229,15 +314,16 @@
       text-align: center;
       padding: 1px 4px;
       outline: none;
+      border-radius: 4px 4px 0 0;
     }
 
     .info-input.w-sm { width: 38px; }
     .info-input.w-md { width: 42px; }
-    .info-input.w-lg { width: 110px; text-align: left; }
+    .info-input.w-lg { width: 108px; text-align: left; }
 
     .info-input:focus {
       border-bottom-color: var(--accent-warm);
-      background: rgba(201, 106, 75, 0.06);
+      background: rgba(201, 106, 75, 0.08);
     }
 
     /* ===== 左右兩欄主體 ===== */
@@ -315,29 +401,6 @@
       color: var(--ink-main);
     }
 
-    .editable-inline {
-      border: none;
-      background: transparent;
-      font-family: var(--font-sans);
-      font-size: inherit;
-      font-weight: inherit;
-      color: inherit;
-      padding: 0 2px;
-      border-radius: 4px;
-      outline: none;
-      width: auto;
-      min-width: 80px;
-      max-width: 100%;
-    }
-
-    .editable-inline.is-custom {
-      border-bottom: 1px dashed #c8bfb2;
-    }
-
-    .editable-inline:focus {
-      background: #fff9f2;
-    }
-
     .ig-location-row {
       display: flex;
       align-items: center;
@@ -359,7 +422,7 @@
     .canvas-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 0.88;
+      aspect-ratio: 1 / 0.86;
       background: #fdfcf9;
       border-bottom: 1px solid #f0ece4;
       overflow: hidden;
@@ -373,18 +436,22 @@
       cursor: crosshair;
     }
 
+    body.is-demo canvas#drawCanvas {
+      cursor: default;
+    }
+
     .canvas-guide {
       position: absolute;
       right: 10px;
       bottom: 8px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border-soft);
       border-radius: 8px;
       padding: 4px 8px;
       font-size: 11.5px;
       color: var(--ink-muted);
       pointer-events: none;
-      max-width: 85%;
+      max-width: 86%;
     }
 
     .canvas-tools {
@@ -396,6 +463,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+    }
+
+    body.is-demo .canvas-tools {
+      display: none;
     }
 
     .color-palette {
@@ -422,6 +493,7 @@
 
     .brush-controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 4px;
     }
@@ -432,10 +504,15 @@
       color: var(--ink-main);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 6px;
       cursor: pointer;
       font-family: var(--font-sans);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .mini-btn.active {
@@ -444,12 +521,12 @@
       border-color: #2c2a29;
     }
 
-    /* IG 底部互動列 */
+    /* IG 底部裝飾列（純視覺，避免分散學生注意力） */
     .ig-bottom-bar {
       padding: 10px 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       background: #ffffff;
     }
 
@@ -465,29 +542,16 @@
       gap: 12px;
     }
 
-    .icon-btn {
-      background: none;
-      border: none;
-      padding: 2px;
-      cursor: pointer;
+    .ig-icon-static {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--ink-main);
-      transition: transform 0.14s ease;
     }
 
-    .icon-btn:active {
-      transform: scale(1.18);
-    }
-
-    .icon-btn.liked svg path {
+    .ig-icon-static.liked svg path {
       fill: #ed4956;
       stroke: #ed4956;
-    }
-
-    .icon-btn.saved svg polygon {
-      fill: #2c2a29;
     }
 
     .ig-likes {
@@ -509,11 +573,10 @@
     .right-column {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       justify-content: space-between;
     }
 
-    /* 原詩與靈感小抄卡 */
     .poem-card {
       background: var(--poem-bg);
       border: 1.5px solid #e5decb;
@@ -560,12 +623,23 @@
       color: var(--accent-sage);
     }
 
-    /* 寫作區塊共用樣式 */
+    /* 寫作區塊共用樣式 + 無障礙焦點外框 */
     .writing-box {
       border: 1.5px solid var(--border-soft);
       border-radius: 14px;
       padding: 10px 14px 12px;
       background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .writing-box:focus-within {
+      border-color: var(--accent-sage);
+      box-shadow: 0 0 0 3px rgba(91, 122, 105, 0.12);
+    }
+
+    body.is-demo .writing-box,
+    body.is-demo .tag-pill {
+      background: #faf9f5;
     }
 
     .section-label {
@@ -574,6 +648,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
     .section-title {
@@ -588,6 +663,18 @@
     .section-hint {
       font-size: 12px;
       color: var(--ink-muted);
+    }
+
+    .overflow-warn {
+      display: none;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    .overflow-warn.visible {
+      display: block;
     }
 
     /* 橫線筆記書寫區 */
@@ -606,7 +693,7 @@
         var(--line-rule) var(--line-h)
       );
       font-family: var(--font-sans);
-      font-size: 16.5px;
+      font-size: 16px;
       line-height: var(--line-h);
       color: var(--ink-main);
       padding: 0 4px;
@@ -620,6 +707,30 @@
 
     .lined-textarea.short {
       height: calc(var(--line-h) * 2);
+    }
+
+    /* 列印專用鏡像文字（避免 textarea 被截斷） */
+    .print-mirror {
+      display: none;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: var(--line-h);
+      color: var(--ink-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 0 4px;
+      min-height: calc(var(--line-h) * 5);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--line-h) - 1.5px),
+        var(--line-rule) calc(var(--line-h) - 1.5px),
+        var(--line-rule) var(--line-h)
+      );
+    }
+
+    .print-mirror.short {
+      min-height: calc(var(--line-h) * 2);
     }
 
     /* Hashtag 心情標籤 */
@@ -643,6 +754,12 @@
       padding: 5px 12px;
       background: #fcfbf8;
       gap: 4px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tag-pill:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(56, 151, 240, 0.14);
     }
 
     .tag-hash {
@@ -677,13 +794,17 @@
       color: var(--ink-muted);
     }
 
+    body.is-demo .tag-bank {
+      display: none;
+    }
+
     .chip-suggest {
       border: 1px solid #e1dad0;
       background: #f7f4ed;
       color: var(--ink-muted);
       border-radius: 999px;
-      padding: 1px 8px;
-      font-size: 11.5px;
+      padding: 2px 9px;
+      font-size: 12px;
       cursor: pointer;
       font-family: var(--font-sans);
     }
@@ -727,81 +848,64 @@
       color: var(--ink-muted);
     }
 
-    /* ===== 空白手寫版狀態切換 ===== */
-    body.handwrite-mode .canvas-tools,
-    body.handwrite-mode .tag-bank {
-      display: none;
+    /* 卡片下方教師／系統輔助列 */
+    .sheet-footer-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
     }
 
-    body.handwrite-mode .lined-textarea::placeholder,
-    body.handwrite-mode .tag-input::placeholder,
-    body.handwrite-mode .editable-inline::placeholder {
-      color: transparent !important;
-    }
-
-    body.handwrite-mode .canvas-guide {
-      opacity: 0.85;
-    }
-
-    body.hide-tips .poem-tip,
-    body.hide-tips .section-hint,
-    body.hide-tips .tag-bank,
-    body.hide-tips .canvas-guide {
-      display: none !important;
-    }
-
-    /* ===== 乾淨截圖模式（iPad 截圖交 LoiLoNote 用） ===== */
-    .capture-exit-btn {
+    /* 自訂確認視窗（避免部分 iOS WebView 阻擋 confirm） */
+    .modal-backdrop {
       display: none;
       position: fixed;
-      top: 12px;
-      right: 14px;
-      z-index: 999;
-      border: 1px solid rgba(44, 42, 41, 0.25);
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      color: var(--ink-main);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
-      cursor: pointer;
-    }
-
-    body.capture-mode {
-      padding: 10px 14px;
-    }
-
-    body.capture-mode .toolbar,
-    body.capture-mode .canvas-tools,
-    body.capture-mode .tag-bank,
-    body.capture-mode .canvas-guide {
-      display: none !important;
-    }
-
-    body.capture-mode .lined-textarea::placeholder,
-    body.capture-mode .tag-input::placeholder,
-    body.capture-mode .editable-inline::placeholder {
-      color: transparent !important;
-    }
-
-    body.capture-mode .capture-exit-btn {
-      display: inline-flex;
+      inset: 0;
+      background: rgba(44, 42, 41, 0.45);
+      z-index: 1000;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      padding: 20px;
     }
 
-    .btn-capture {
-      background: #eef4f8;
-      color: #265985;
-      border-color: #c5d9e8;
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    .btn-capture:hover {
-      background: #dfecf5;
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-soft);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--ink-main);
+    }
+
+    .modal-body {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
     }
 
     /* ===== 響應式：平板直向或窄螢幕 ===== */
@@ -834,21 +938,26 @@
         padding: 0 !important;
         margin: 0 !important;
         width: 100%;
-        height: 100%;
       }
 
       .toolbar,
+      .demo-banner,
+      .capture-bar,
       .canvas-tools,
+      .canvas-guide,
       .tag-bank,
-      .capture-exit-btn {
+      .sheet-footer-bar,
+      .student-reset-btn,
+      .overflow-warn,
+      .modal-backdrop {
         display: none !important;
       }
 
       .worksheet-sheet {
         max-width: 100% !important;
         width: 100% !important;
-        min-height: 0 !important;
-        height: 192mm !important;
+        min-height: 190mm !important;
+        height: auto !important;
         border: 1.5px solid #bcb4a6 !important;
         border-radius: 12px !important;
         box-shadow: none !important;
@@ -870,7 +979,14 @@
         font-size: 16.5px;
       }
 
-      .lined-textarea::placeholder,
+      .lined-textarea {
+        display: none !important;
+      }
+
+      .print-mirror {
+        display: block !important;
+      }
+
       .tag-input::placeholder {
         color: transparent !important;
       }
@@ -879,27 +995,32 @@
 </head>
 <body>
 
-  <!-- ===== 頂部教師／學生操作列（僅螢幕顯示） ===== -->
+  <!-- ===== 頂部學生精簡操作列（僅螢幕顯示） ===== -->
   <div class="toolbar" role="toolbar" aria-label="學習單工具列">
     <div class="toolbar-group">
-      <span class="toolbar-label">選取詩作：</span>
-      <button type="button" class="btn btn-demo active" data-poem="sushi" onclick="switchPoem('sushi')">🌟 示範範例：蘇軾《水調歌頭》</button>
-      <button type="button" class="btn" data-poem="wangwei" onclick="switchPoem('wangwei')">王維《送別》</button>
+      <span class="toolbar-label">選擇詩作：</span>
+      <button type="button" class="btn active" data-poem="wangwei" onclick="switchPoem('wangwei')">王維《送別》</button>
       <button type="button" class="btn" data-poem="weiyingwu" onclick="switchPoem('weiyingwu')">韋應物《秋夜寄丘員外》</button>
-      <button type="button" class="btn" data-poem="custom" onclick="switchPoem('custom')">自選空白版</button>
+      <button type="button" class="btn btn-demo" data-poem="sushi" onclick="switchPoem('sushi')">🌟 看老師範例（蘇軾）</button>
     </div>
 
     <div class="toolbar-group">
-      <button type="button" id="btnCapture" class="btn btn-capture" onclick="toggleCaptureMode()">📸 乾淨截圖模式</button>
-      <button type="button" id="btnMode" class="btn btn-mode" onclick="toggleHandwriteMode()">切換：空白手寫版（LoiLoNote／列印）</button>
-      <button type="button" id="btnTips" class="btn active" onclick="toggleTips()">靈感小抄：開</button>
-      <button type="button" class="btn btn-primary" onclick="window.print()">列印／存成橫式 PDF</button>
-      <button type="button" class="btn btn-danger" onclick="clearAll()">清除內容</button>
+      <button type="button" id="btnCapture" class="btn btn-capture" onclick="toggleCaptureMode()">📸 完成截圖</button>
+      <button type="button" class="btn btn-danger" onclick="confirmClearCurrent()">🗑️ 清空本頁</button>
     </div>
   </div>
 
-  <!-- 乾淨截圖模式下的浮動返回按鈕 -->
-  <button type="button" class="capture-exit-btn" onclick="toggleCaptureMode()">✕ 返回編輯</button>
+  <!-- ===== 示範模式提示橫幅 ===== -->
+  <div class="demo-banner" role="status">
+    <span>👀 目前是「老師示範範例」（僅供觀看），請點上方【王維《送別》】或【韋應物《秋夜寄丘員外》】開始作答！</span>
+    <button type="button" class="btn active" onclick="switchPoem('wangwei')">馬上去寫王維《送別》➔</button>
+  </div>
+
+  <!-- ===== 截圖模式上方提示列（位於學習單外部，不遮擋作業內容） ===== -->
+  <div class="capture-bar">
+    <span class="capture-hint-pill" id="captureHintPill">✅ 已隱藏工具列！請直接用 iPad 截圖交給老師</span>
+    <button type="button" class="btn" onclick="toggleCaptureMode()">✕ 返回編輯</button>
+  </div>
 
   <!-- ===== 主學習單卡片（橫式矩形） ===== -->
   <main class="worksheet-sheet" id="worksheet">
@@ -923,6 +1044,7 @@
         <label class="info-field">五年 <input type="text" id="studentClass" class="info-input w-sm" aria-label="班級" /> 班</label>
         <label class="info-field">座號：<input type="text" id="studentSeat" class="info-input w-md" aria-label="座號" /></label>
         <label class="info-field">姓名：<input type="text" id="studentName" class="info-input w-lg" aria-label="姓名" /></label>
+        <button type="button" class="btn btn-subtle student-reset-btn" onclick="confirmResetAll()" title="共用平板換下一位同學使用時點此清空">🔄 換人作答</button>
       </div>
     </header>
 
@@ -930,25 +1052,22 @@
     <div class="sheet-body">
       <!-- ===== 左欄：IG 貼文圖卡 ===== -->
       <section class="ig-frame" aria-label="詩人動態圖片區">
-        <!-- 帳號列 -->
         <div class="ig-top-bar">
           <div class="ig-profile">
             <div class="avatar-ring">
-              <div class="avatar-inner" id="poetAvatar">
-                <!-- SVG 詩人頭像由 JS 切換 -->
-              </div>
+              <div class="avatar-inner" id="poetAvatar"></div>
             </div>
             <div class="ig-user-meta">
               <div class="ig-username-row">
-                <input type="text" id="igHandle" class="editable-inline" value="wangwei_mountain（王維）" readonly aria-label="詩人帳號" />
-                <svg id="verifiedBadge" width="15" height="15" viewBox="0 0 24 24" fill="#3897f0" aria-label="認證帳號">
+                <span id="igHandle">wangwei_mountain（王維）</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#3897f0" aria-label="認證帳號">
                   <path d="M12 2l2.4 2.4 3.4-.5.5 3.4 2.9 1.8-1.4 3.1 1.4 3.1-2.9 1.8-.5 3.4-3.4-.5L12 22l-2.4-2.4-3.4.5-.5-3.4-2.9-1.8 1.4-3.1-1.4-3.1 2.9-1.8.5-3.4 3.4.5L12 2z"></path>
                   <path d="M9.5 12.2l1.8 1.8 3.6-3.8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
               </div>
               <div class="ig-location-row">
                 <span aria-hidden="true">📍</span>
-                <input type="text" id="igLocation" class="editable-inline" value="終南山・柴扉前" readonly aria-label="打卡地點" />
+                <span id="igLocation">終南山・柴扉前</span>
               </div>
             </div>
           </div>
@@ -959,66 +1078,67 @@
         <div class="canvas-stage" id="canvasStage">
           <canvas id="drawCanvas"></canvas>
           <div class="canvas-guide" id="canvasGuide">
-            🎨 畫出這首詩的畫面（例如：夕陽下輕輕關上的木門、綠草小路）
+            🎨 畫出這首詩的畫面（例如：夕陽、木門、綠草小路）
           </div>
         </div>
 
-        <!-- 畫布工具列（僅互動模式顯示，列印與空白手寫版自動隱藏） -->
+        <!-- 畫布工具列（示範模式、截圖模式與列印時自動隱藏） -->
         <div class="canvas-tools" aria-label="畫筆工具列">
           <div class="color-palette" role="group" aria-label="畫筆顏色">
-            <button type="button" class="swatch active" style="background:#2c2a29" data-color="#2c2a29" title="墨黑色" onclick="setPenColor('#2c2a29', this)"></button>
-            <button type="button" class="swatch" style="background:#c96a4b" data-color="#c96a4b" title="夕陽橘" onclick="setPenColor('#c96a4b', this)"></button>
-            <button type="button" class="swatch" style="background:#5b7a69" data-color="#5b7a69" title="春草綠" onclick="setPenColor('#5b7a69', this)"></button>
-            <button type="button" class="swatch" style="background:#426b99" data-color="#426b99" title="夜空藍" onclick="setPenColor('#426b99', this)"></button>
-            <button type="button" class="swatch" style="background:#8a6240" data-color="#8a6240" title="柴扉棕" onclick="setPenColor('#8a6240', this)"></button>
-            <button type="button" class="swatch" style="background:#d99b26" data-color="#d99b26" title="秋月黃" onclick="setPenColor('#d99b26', this)"></button>
+            <button type="button" class="swatch active" style="background:#2c2a29" data-color="#2c2a29" aria-label="墨黑色畫筆" aria-pressed="true" onclick="setPenColor('#2c2a29', this)"></button>
+            <button type="button" class="swatch" style="background:#c96a4b" data-color="#c96a4b" aria-label="夕陽橘畫筆" aria-pressed="false" onclick="setPenColor('#c96a4b', this)"></button>
+            <button type="button" class="swatch" style="background:#5b7a69" data-color="#5b7a69" aria-label="春草綠畫筆" aria-pressed="false" onclick="setPenColor('#5b7a69', this)"></button>
+            <button type="button" class="swatch" style="background:#426b99" data-color="#426b99" aria-label="夜空藍畫筆" aria-pressed="false" onclick="setPenColor('#426b99', this)"></button>
+            <button type="button" class="swatch" style="background:#8a6240" data-color="#8a6240" aria-label="柴扉棕畫筆" aria-pressed="false" onclick="setPenColor('#8a6240', this)"></button>
+            <button type="button" class="swatch" style="background:#d99b26" data-color="#d99b26" aria-label="秋月黃畫筆" aria-pressed="false" onclick="setPenColor('#d99b26', this)"></button>
           </div>
           <div class="brush-controls">
-            <button type="button" class="mini-btn active" data-size="3" onclick="setPenSize(3, this)">細</button>
-            <button type="button" class="mini-btn" data-size="6" onclick="setPenSize(6, this)">中</button>
-            <button type="button" class="mini-btn" data-size="11" onclick="setPenSize(11, this)">粗</button>
-            <button type="button" class="mini-btn" id="btnEraser" onclick="toggleEraser()">橡皮擦</button>
-            <button type="button" class="mini-btn" onclick="clearCanvas()">清空畫面</button>
+            <button type="button" class="mini-btn active" data-size="3" aria-pressed="true" onclick="setPenSize(3, this)">細</button>
+            <button type="button" class="mini-btn" data-size="6" aria-pressed="false" onclick="setPenSize(6, this)">中</button>
+            <button type="button" class="mini-btn" data-size="11" aria-pressed="false" onclick="setPenSize(11, this)">粗</button>
+            <button type="button" class="mini-btn" id="btnEraser" aria-pressed="false" onclick="toggleEraser()">橡皮擦</button>
+            <button type="button" class="mini-btn" id="btnPenOnly" aria-pressed="false" title="開啟後只接受觸控筆繪圖，防止手掌誤觸" onclick="togglePenOnly()">只用筆畫</button>
+            <button type="button" class="mini-btn" id="btnUndo" disabled onclick="undoCanvas()">↩️ 上一步</button>
+            <button type="button" class="mini-btn" onclick="confirmClearCanvas()">清空畫布</button>
           </div>
         </div>
 
-        <!-- IG 底部互動列 -->
-        <div class="ig-bottom-bar">
+        <!-- IG 底部裝飾列 -->
+        <div class="ig-bottom-bar" aria-hidden="true">
           <div class="ig-actions">
             <div class="ig-actions-left">
-              <button type="button" class="icon-btn" id="btnLike" onclick="toggleLike()" aria-label="按讚">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <div class="ig-icon-static" id="staticHeart">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                 </svg>
-              </button>
-              <button type="button" class="icon-btn" onclick="focusPost()" aria-label="留言">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              </div>
+              <div class="ig-icon-static">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
-              </button>
-              <button type="button" class="icon-btn" aria-label="分享">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              </div>
+              <div class="ig-icon-static">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                 </svg>
-              </button>
+              </div>
             </div>
-            <button type="button" class="icon-btn" id="btnSave" onclick="toggleSave()" aria-label="珍藏貼文">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <div class="ig-icon-static">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="19 21 12 16 5 21 5 5 19 5 19 21"></polygon>
               </svg>
-            </button>
+            </div>
           </div>
           <div class="ig-likes" id="igLikesText">
-            <strong>裴迪、孟浩然</strong> 和其他 <strong id="likeCount">28</strong> 位好友說讚
+            <strong>裴迪、孟浩然</strong> 和其他 <strong>28</strong> 位好友說讚
           </div>
-          <div class="ig-time" id="igTimeText">剛剛發布・唐代山林限時動態</div>
+          <div class="ig-time" id="igTimeText">日暮時分・山中剛剛發布</div>
         </div>
       </section>
 
       <!-- ===== 右欄：原詩對照、貼文撰寫、Hashtag 與好友回覆 ===== -->
       <section class="right-column" aria-label="貼文內容與留言書寫區">
-        <!-- 原詩與靈感小抄 -->
         <div class="poem-card">
           <div class="poem-header">
             <div class="poem-title" id="poemTitle">📜 王維《送別》</div>
@@ -1026,23 +1146,22 @@
           <div class="poem-lines" id="poemText">
             山中相送罷，日暮掩柴扉。春草明年綠，王孫歸不歸？
           </div>
-          <div class="poem-tip" id="poemTip">
-            <strong>💡 寫作靈感：</strong>朋友剛離開，天都黑了才輕輕關上木門。明年春草一定會再綠，但你明年還會回來嗎？
-          </div>
+          <div class="poem-tip" id="poemTip"></div>
         </div>
 
         <!-- 主貼文撰寫區 -->
         <div class="writing-box">
           <div class="section-label">
             <div class="section-title">✏️ 貼文內容：我想對朋友說的話</div>
-            <div class="section-hint">① 看到的畫面或聲音 ＋ ② 心裡想說的話</div>
+            <div class="section-hint">寫在 5 行內：看到的畫面 ＋ 心裡想說的話</div>
           </div>
           <textarea
             id="postBody"
             class="lined-textarea"
-            placeholder="試著用詩人的口吻寫寫看（約 30～60 字）：&#10;例如：剛送你走到山口，回家關門時天都黑了。家裡突然好安靜，明年春草又會長出來，到時候你記得要回來找我喔！"
             aria-label="貼文內容"
           ></textarea>
+          <div class="print-mirror" id="postBodyMirror"></div>
+          <div class="overflow-warn" id="postBodyWarn">⚠️ 字數超過 5 行囉！截圖時後面的字可能會被擋住，請精簡一點。</div>
         </div>
 
         <!-- Hashtag 心情標籤 -->
@@ -1052,14 +1171,11 @@
             <div class="section-hint">代表此時此刻的心情</div>
           </div>
           <div class="hashtag-row">
-            <label class="tag-pill"><span class="tag-hash">#</span><input type="text" id="tag1" class="tag-input" placeholder="依依不捨" aria-label="標籤一" /></label>
-            <label class="tag-pill"><span class="tag-hash">#</span><input type="text" id="tag2" class="tag-input" placeholder="明年見" aria-label="標籤二" /></label>
-            <label class="tag-pill"><span class="tag-hash">#</span><input type="text" id="tag3" class="tag-input" placeholder="等你回來" aria-label="標籤三" /></label>
+            <label class="tag-pill"><span class="tag-hash">#</span><input type="text" id="tag1" class="tag-input" aria-label="標籤一" /></label>
+            <label class="tag-pill"><span class="tag-hash">#</span><input type="text" id="tag2" class="tag-input" aria-label="標籤二" /></label>
+            <label class="tag-pill"><span class="tag-hash">#</span><input type="text" id="tag3" class="tag-input" aria-label="標籤三" /></label>
           </div>
-          <div class="tag-bank" id="tagBank">
-            <span>點擊可填入參考詞：</span>
-            <!-- 由 JS 填入 -->
-          </div>
+          <div class="tag-bank" id="tagBank"></div>
         </div>
 
         <!-- 好友留言回覆（換位思考） -->
@@ -1067,132 +1183,186 @@
           <div class="comment-header">
             <div class="friend-avatar" id="friendInitial">裴</div>
             <div>
-              <span class="friend-handle" id="friendHandle">@peidi_friend（好友裴迪）</span>
+              <span class="friend-handle" id="friendHandle">@peidi_friend（裴迪・王維的好友）</span>
               <span class="friend-desc" id="friendDesc">看到這則動態，在遠方留言回覆：</span>
             </div>
           </div>
           <textarea
             id="friendReply"
             class="lined-textarea short"
-            placeholder="換成你是收到動態的好朋友，看到詩人這麼想念你，你會怎麼回覆安慰他呢？"
             aria-label="好友留言回覆"
           ></textarea>
+          <div class="print-mirror short" id="friendReplyMirror"></div>
+          <div class="overflow-warn" id="friendReplyWarn">⚠️ 回覆超過 2 行囉！截圖時可能會被擋住，請精簡在兩行內。</div>
         </div>
       </section>
     </div>
   </main>
 
+  <!-- ===== 卡片下方低調輔助列（教師列印與草稿提示） ===== -->
+  <footer class="sheet-footer-bar">
+    <span id="saveStatus">💾 系統會自動暫存你的作答內容</span>
+    <button type="button" class="btn btn-subtle teacher-print-btn" onclick="printWorksheet()">🖨️ 教師列印／存成橫式 A4 PDF</button>
+  </footer>
+
+  <!-- ===== 自訂安全確認視窗 ===== -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modalTitle">確認操作</h2>
+      <p class="modal-body" id="modalBody"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeConfirmModal()">取消</button>
+        <button type="button" class="btn btn-danger" id="modalConfirmBtn">確定</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // ===== 詩作資料設定 =====
     const POEM_DATA = {
-      sushi: {
-        isDemo: true,
-        handle: "sushi_dongpo（蘇軾）",
-        location: "密州・中秋月下",
-        likesPrefix: "蘇轍、黃庭堅",
-        likesBase: 99,
-        defaultLiked: true,
-        timeText: "中秋月圓夜・課堂示範範例",
-        title: "🌟 課堂示範：蘇軾《水調歌頭》（節選）",
-        text: "人有悲歡離合，月有陰晴圓缺，此事古難全。但願人長久，千里共嬋娟。",
-        tip: "<strong>💡 範例亮點：</strong>① 先寫眼前的「中秋圓月」畫面 ➔ ② 寫出對弟弟蘇轍的想念 ➔ ③ 把個人思念轉化成祝福天下人的大愛！",
-        canvasGuide: "🌟 示範插圖：中秋夜空、圓月、遠山與舉杯望月的蘇軾",
-        postPlaceholder: "試著用蘇軾的口吻寫寫看……",
-        demoPost: "中秋夜的月亮又大又圓，銀白色的月光照進屋裡，好久沒見到弟弟蘇轍了，心裡真的好想你。雖然我們相隔千里不能一起團圓，但人生本來就像月亮一樣有圓有缺。只要我們都平平安安、健健康康的，即使隔得再遠，抬起頭還是能一起欣賞這輪美麗的明月，也祝福天下所有思念家人的朋友都能長久平安！",
-        tagPlaceholders: ["好想弟弟", "千里共嬋娟", "祝福天下人"],
-        demoTags: ["好想弟弟", "千里共嬋娟", "祝福天下人"],
-        suggestTags: ["好想弟弟", "千里共嬋娟", "祝福天下人", "中秋圓月", "平安健康"],
-        friendInitial: "轍",
-        friendHandle: "@suzhe_brother（弟弟蘇轍）",
-        friendDesc: "在遠方看到這則動態，暖心留言回覆：",
-        replyPlaceholder: "換成你是遠方的弟弟蘇轍，會怎麼回覆哥哥呢？",
-        demoReply: "哥哥，我也正看著同一輪明月想著你呢！雖然不能在你身邊一起過中秋，但看到你的祝福覺得好溫暖。你要好好照顧身體，我們一定會再團圓的！",
-        avatarSvg: `<svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="20" fill="#faefd9"/><path d="M9 38c1.2-7 5.2-10 11-10s9.8 3 11 10" fill="#b87a24"/><circle cx="20" cy="17.5" r="6.5" fill="#f7d7b8"/><path d="M13 15c1-4.8 13-4.8 14 0" fill="#3a342e"/><rect x="14.5" y="9" width="11" height="5" rx="2" fill="#3a342e"/><path d="M12 11.5h16" stroke="#3a342e" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.8" cy="17.5" r="0.8" fill="#2c2a29"/><circle cx="22.2" cy="17.5" r="0.8" fill="#2c2a29"/><path d="M17.8 20.6c1.4 1 3 1 4.4 0" stroke="#a66b56" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M16.5 22.8c1.8 1.4 5.2 1.4 7 0" stroke="#4a433c" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>`
-      },
       wangwei: {
+        isDemo: false,
         handle: "wangwei_mountain（王維）",
         location: "終南山・柴扉前",
         likesPrefix: "裴迪、孟浩然",
-        likesBase: 28,
+        likesCount: 28,
+        liked: false,
         timeText: "日暮時分・山中剛剛發布",
         title: "📜 王維《送別》",
         text: "山中相送罷，日暮掩柴扉。春草明年綠，王孫歸不歸？",
         tip: "<strong>💡 寫作靈感：</strong>好朋友來玩了一整天終於走了，天黑才輕輕關上木門。明年春草一定會再綠，那你呢？還會回來找我嗎？",
         canvasGuide: "🎨 畫出這首詩的畫面（例如：夕陽西下、輕輕關上的木門、明年的綠草小路）",
-        postPlaceholder: "試著用王維的口吻寫一則動態（約 30～60 字）：\n例如：剛送你走到山口，回家關門時天都黑了。屋裡突然好安靜，明年春草又會長出來，到時候你記得要回來找我喔！",
+        postPlaceholder: "試著接寫看看：\n剛送走好朋友，傍晚關上木門時，我看到……心裡覺得……想對你說……",
         tagPlaceholders: ["依依不捨", "明年見", "等你回來"],
         suggestTags: ["依依不捨", "好安靜", "明年見", "記得回來", "日暮關門", "想念你"],
         friendInitial: "裴",
-        friendHandle: "@peidi_friend（好友裴迪）",
+        friendHandle: "@peidi_friend（裴迪・王維的好友）",
         friendDesc: "看到這則動態，在遠方留言回覆：",
-        replyPlaceholder: "換成你是剛離開山中的好友，看到王維在門前捨不得你，你會怎麼留言給他呢？",
+        replyPlaceholder: "想像你是剛離開的好朋友，看到王維這麼捨不得你，你會怎麼回覆安慰他？",
         avatarSvg: `<svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="20" fill="#f3ebd9"/><path d="M10 38c1-7 5-10 10-10s9 3 10 10" fill="#5b7a69"/><circle cx="20" cy="17" r="6.5" fill="#f7d7b8"/><path d="M13 15c1-5 13-5 14 0-1-2-13-2-14 0z" fill="#3a342e"/><rect x="16" y="8" width="8" height="4" rx="1.5" fill="#3a342e"/><circle cx="17.8" cy="17" r="0.8" fill="#2c2a29"/><circle cx="22.2" cy="17" r="0.8" fill="#2c2a29"/><path d="M18.2 20.2c1.2.8 2.4.8 3.6 0" stroke="#a66b56" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`
       },
       weiyingwu: {
+        isDemo: false,
         handle: "wei_autumn_night（韋應物）",
         location: "秋夜・空山松林",
         likesPrefix: "丘員外、白居易",
-        likesBase: 34,
+        likesCount: 34,
+        liked: false,
         timeText: "秋夜微涼・散步時發布",
         title: "📜 韋應物《秋夜寄丘員外》",
         text: "懷君屬秋夜，散步詠涼天。空山松子落，幽人應未眠。",
         tip: "<strong>💡 寫作靈感：</strong>涼涼的秋夜獨自散步，山上安靜到連松果掉下來的聲音都聽得見！你現在應該也還沒睡、正在想我吧？",
         canvasGuide: "🎨 畫出這首詩的畫面（例如：月亮下的松樹林、掉落的松果、夜裡獨自散步的身影）",
-        postPlaceholder: "試著用韋應物的口吻寫一則動態（約 30～60 字）：\n例如：今晚風好涼，自己一個人散步，安靜到連松果掉在地上都聽見了。我現在這麼想你，你應該也還沒睡吧？",
+        postPlaceholder: "試著接寫看看：\n涼涼的秋夜裡，我一個人散步時聽見……突然好想你，我想問你……",
         tagPlaceholders: ["好安靜", "你睡了嗎", "心電感應"],
         suggestTags: ["好安靜", "松果掉落", "你睡了嗎", "心電感應", "秋夜散步", "遙念好友"],
         friendInitial: "丘",
-        friendHandle: "@qiu_yuanwai（好友丘員外）",
+        friendHandle: "@qiu_yuanwai（丘員外・遠方的好友）",
         friendDesc: "在遠方滑到這則動態，留言回覆：",
-        replyPlaceholder: "換成你是遠方的丘員外，半夜還沒睡著，看到韋應物發的動態，你會怎麼回覆他呢？",
+        replyPlaceholder: "想像你是遠方的丘員外，半夜還沒睡著，看到這則動態會怎麼回覆他？",
         avatarSvg: `<svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="20" fill="#e6edf2"/><path d="M10 38c1-7 5-10 10-10s9 3 10 10" fill="#426b99"/><circle cx="20" cy="17" r="6.5" fill="#f7d7b8"/><path d="M13.5 14.5c1-4.5 12-4.5 13 0" fill="#46433e"/><path d="M16 10h8l-1-3h-6z" fill="#46433e"/><circle cx="17.8" cy="17" r="0.8" fill="#2c2a29"/><circle cx="22.2" cy="17" r="0.8" fill="#2c2a29"/><path d="M18.5 20.5h3" stroke="#a66b56" stroke-width="1" stroke-linecap="round"/></svg>`
       },
-      custom: {
-        handle: "",
-        location: "",
-        likesPrefix: "好友們",
-        likesBase: 15,
-        timeText: "剛剛發布・自選詩作練習",
-        title: "📜 自選詩題：（請在下方寫入或對照課本）",
-        text: "＿＿＿＿＿＿，＿＿＿＿＿＿。＿＿＿＿＿＿，＿＿＿＿＿＿。",
-        tip: "<strong>💡 自由創作：</strong>先選一首你喜歡的唐詩，想一想詩人在哪裡、看到什麼風景，想對誰說話？",
-        canvasGuide: "🎨 畫出你心目中這首詩的畫面",
-        postPlaceholder: "請寫下你想發給朋友的動態內容（約 30～60 字）……",
-        tagPlaceholders: ["心情標籤 1", "心情標籤 2", "心情標籤 3"],
-        suggestTags: ["依依不捨", "想念你", "好安靜", "期待再見", "祝福你"],
-        friendInitial: "友",
-        friendHandle: "@my_best_friend（遠方好友）",
-        friendDesc: "看到這則動態，留言回覆：",
-        replyPlaceholder: "想像你的朋友看到這則動態後，會留言回覆什麼話呢？",
-        avatarSvg: `<svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="20" fill="#f2efe9"/><circle cx="20" cy="16" r="6" fill="#b7afa2"/><path d="M10 36c1.5-6 5-9 10-9s8.5 3 10 9" fill="#b7afa2"/></svg>`
+      sushi: {
+        isDemo: true,
+        handle: "sushi_dongpo（蘇軾）",
+        location: "密州・中秋月下",
+        likesPrefix: "蘇轍、黃庭堅",
+        likesCount: 100,
+        liked: true,
+        timeText: "中秋月圓夜・老師示範範例",
+        title: "🌟 課堂示範：蘇軾《水調歌頭》（節選）",
+        text: "人有悲歡離合，月有陰晴圓缺，此事古難全。但願人長久，千里共嬋娟。",
+        tip: "<strong>💡 範例亮點：</strong>① 先寫眼前的「中秋圓月」畫面 ➔ ② 寫出對弟弟蘇轍的想念 ➔ ③ 把個人思念轉化成祝福天下人的大愛！",
+        canvasGuide: "🌟 示範插圖：中秋夜空、圓月、遠山與舉杯望月的蘇軾",
+        postPlaceholder: "",
+        demoPost: "中秋夜的月亮又大又圓，銀白色的月光照進屋裡，好久沒見到弟弟蘇轍了，心裡真的好想你。只要我們都平平安安的，即使隔得再遠，抬起頭還是能一起看同一輪明月，也祝福大家都能長久平安！",
+        tagPlaceholders: ["好想弟弟", "千里共嬋娟", "祝福天下人"],
+        demoTags: ["好想弟弟", "千里共嬋娟", "祝福天下人"],
+        suggestTags: [],
+        friendInitial: "轍",
+        friendHandle: "@suzhe_brother（蘇轍・蘇軾的弟弟）",
+        friendDesc: "在遠方看到這則動態，暖心留言回覆：",
+        replyPlaceholder: "",
+        demoReply: "哥哥，我也正看著同一輪明月想著你！謝謝你的祝福，你要照顧身體，我們一定會再團圓的！",
+        avatarSvg: `<svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="20" fill="#faefd9"/><path d="M9 38c1.2-7 5.2-10 11-10s9.8 3 11 10" fill="#b87a24"/><circle cx="20" cy="17.5" r="6.5" fill="#f7d7b8"/><path d="M13 15c1-4.8 13-4.8 14 0" fill="#3a342e"/><rect x="14.5" y="9" width="11" height="5" rx="2" fill="#3a342e"/><path d="M12 11.5h16" stroke="#3a342e" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.8" cy="17.5" r="0.8" fill="#2c2a29"/><circle cx="22.2" cy="17.5" r="0.8" fill="#2c2a29"/><path d="M17.8 20.6c1.4 1 3 1 4.4 0" stroke="#a66b56" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M16.5 22.8c1.8 1.4 5.2 1.4 7 0" stroke="#4a433c" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>`
       }
     };
 
-    const STORAGE_KEY = "chinese_5a_l10_ig_drafts_v1";
-    let currentPoem = "sushi";
+    const STORAGE_KEY = "chinese_5a_l10_ig_drafts_v2";
+    let currentPoem = "wangwei";
     let hasInitialized = false;
     let isCurrentlyDemo = false;
-    let demoCanvasDirty = false;
-    let isLiked = false;
-    let isSaved = false;
-    let baseLikes = 28;
+    let loadToken = 0;
 
+    // 畫布狀態與 Undo 歷史
+    const canvas = document.getElementById("drawCanvas");
+    const stage = document.getElementById("canvasStage");
+    const ctx = canvas.getContext("2d");
+
+    let drawing = false;
+    let penColor = "#2c2a29";
+    let penSize = 3;
+    let isEraser = false;
+    let penOnlyMode = false;
+    let lastX = 0;
+    let lastY = 0;
+    let undoStack = [];
+    const MAX_UNDO = 20;
+
+    let captureHintTimer = null;
+    let modalCallback = null;
+
+    // ===== 安全讀寫 localStorage =====
     function readStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : { student: {}, drafts: {} };
+        if (!raw) return { lastPoem: "wangwei", student: {}, drafts: {} };
+        const parsed = JSON.parse(raw);
+        return {
+          lastPoem: parsed.lastPoem || "wangwei",
+          student: parsed.student && typeof parsed.student === "object" ? parsed.student : {},
+          drafts: parsed.drafts && typeof parsed.drafts === "object" ? parsed.drafts : {}
+        };
       } catch (_) {
-        return { student: {}, drafts: {} };
+        return { lastPoem: "wangwei", student: {}, drafts: {} };
       }
     }
 
     function writeStorage(store) {
+      const statusEl = document.getElementById("saveStatus");
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        if (statusEl) statusEl.textContent = "💾 系統會自動暫存你的作答內容";
+        return true;
+      } catch (_) {
+        // 若因圖片過大超出配額，改為只保留文字草稿以免文字也無法存檔
+        try {
+          if (store.drafts && store.drafts[currentPoem]) {
+            store.drafts[currentPoem].canvasData = "";
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          if (statusEl) statusEl.textContent = "⚠️ 儲存空間已滿：文字已暫存，畫作請記得截圖保存！";
+        } catch (__) {
+          if (statusEl) statusEl.textContent = "⚠️ 無法寫入瀏覽器暫存，完成後請記得截圖！";
+        }
+        return false;
+      }
+    }
+
+    function exportCanvasCompressed() {
+      if (canvas.width === 0 || canvas.height === 0) return "";
+      try {
+        const webp = canvas.toDataURL("image/webp", 0.78);
+        if (webp.startsWith("data:image/webp")) return webp;
       } catch (_) {}
+      try {
+        return canvas.toDataURL("image/png");
+      } catch (_) {
+        return "";
+      }
     }
 
     function saveDraft() {
+      if (!hasInitialized) return;
       const store = readStorage();
       store.student = {
         cls: document.getElementById("studentClass").value,
@@ -1200,23 +1370,15 @@
         name: document.getElementById("studentName").value
       };
 
-      if (!isCurrentlyDemo && hasInitialized) {
-        let canvasData = "";
-        try {
-          if (canvas.width > 0 && canvas.height > 0) {
-            canvasData = canvas.toDataURL("image/png");
-          }
-        } catch (_) {}
-
+      if (!isCurrentlyDemo) {
+        store.lastPoem = currentPoem;
         store.drafts[currentPoem] = {
           postBody: document.getElementById("postBody").value,
           tag1: document.getElementById("tag1").value,
           tag2: document.getElementById("tag2").value,
           tag3: document.getElementById("tag3").value,
           friendReply: document.getElementById("friendReply").value,
-          handle: currentPoem === "custom" ? document.getElementById("igHandle").value : "",
-          location: currentPoem === "custom" ? document.getElementById("igLocation").value : "",
-          canvasData
+          canvasData: exportCanvasCompressed()
         };
       }
       writeStorage(store);
@@ -1224,11 +1386,9 @@
 
     function loadDraft(key) {
       const store = readStorage();
-      if (store.student) {
-        document.getElementById("studentClass").value = store.student.cls || "";
-        document.getElementById("studentSeat").value = store.student.seat || "";
-        document.getElementById("studentName").value = store.student.name || "";
-      }
+      document.getElementById("studentClass").value = store.student.cls || "";
+      document.getElementById("studentSeat").value = store.student.seat || "";
+      document.getElementById("studentName").value = store.student.name || "";
 
       const d = (store.drafts && store.drafts[key]) || {};
       document.getElementById("postBody").value = d.postBody || "";
@@ -1237,17 +1397,22 @@
       document.getElementById("tag3").value = d.tag3 || "";
       document.getElementById("friendReply").value = d.friendReply || "";
 
-      if (key === "custom") {
-        document.getElementById("igHandle").value = d.handle || "";
-        document.getElementById("igLocation").value = d.location || "";
-      }
+      syncPrintMirrorsAndWarnings();
 
       const rect = stage.getBoundingClientRect();
       ctx.clearRect(0, 0, rect.width, rect.height);
+      undoStack = [];
+      updateUndoButton();
+
+      const myToken = ++loadToken;
       if (d.canvasData) {
         const img = new Image();
         img.onload = () => {
-          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          if (loadToken !== myToken || currentPoem !== key || isCurrentlyDemo) return;
+          const r = stage.getBoundingClientRect();
+          ctx.clearRect(0, 0, r.width, r.height);
+          ctx.drawImage(img, 0, 0, r.width, r.height);
+          pushUndoSnapshot();
         };
         img.src = d.canvasData;
       }
@@ -1259,78 +1424,64 @@
         saveDraft();
       }
 
-      const wasDemo = isCurrentlyDemo;
       currentPoem = key;
-      const data = POEM_DATA[key];
+      const data = POEM_DATA[key] || POEM_DATA.wangwei;
       isCurrentlyDemo = !!data.isDemo;
 
+      document.body.classList.toggle("is-demo", isCurrentlyDemo);
       document.querySelectorAll("[data-poem]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.poem === key);
       });
 
-      const handleEl = document.getElementById("igHandle");
-      const locEl = document.getElementById("igLocation");
-
-      if (key === "custom") {
-        handleEl.readOnly = false;
-        locEl.readOnly = false;
-        handleEl.value = "";
-        locEl.value = "";
-        handleEl.placeholder = "輸入詩人帳號或名字";
-        locEl.placeholder = "輸入地點（例：山中、江邊）";
-        handleEl.classList.add("is-custom");
-        locEl.classList.add("is-custom");
-      } else {
-        handleEl.readOnly = true;
-        locEl.readOnly = true;
-        handleEl.value = data.handle;
-        locEl.value = data.location;
-        handleEl.classList.remove("is-custom");
-        locEl.classList.remove("is-custom");
-      }
-
+      document.getElementById("igHandle").textContent = data.handle;
+      document.getElementById("igLocation").textContent = data.location;
       document.getElementById("poetAvatar").innerHTML = data.avatarSvg;
       document.getElementById("poemTitle").textContent = data.title;
       document.getElementById("poemText").textContent = data.text;
       document.getElementById("poemTip").innerHTML = data.tip;
       document.getElementById("canvasGuide").textContent = data.canvasGuide;
-      document.getElementById("postBody").placeholder = data.postPlaceholder;
 
-      document.getElementById("tag1").placeholder = data.tagPlaceholders[0];
-      document.getElementById("tag2").placeholder = data.tagPlaceholders[1];
-      document.getElementById("tag3").placeholder = data.tagPlaceholders[2];
+      const postEl = document.getElementById("postBody");
+      const replyEl = document.getElementById("friendReply");
+      const tag1El = document.getElementById("tag1");
+      const tag2El = document.getElementById("tag2");
+      const tag3El = document.getElementById("tag3");
+
+      postEl.placeholder = data.postPlaceholder;
+      replyEl.placeholder = data.replyPlaceholder;
+      tag1El.placeholder = data.tagPlaceholders[0];
+      tag2El.placeholder = data.tagPlaceholders[1];
+      tag3El.placeholder = data.tagPlaceholders[2];
+
+      // 示範模式鎖定編輯，避免學生誤在蘇軾頁作答
+      [postEl, replyEl, tag1El, tag2El, tag3El].forEach(el => {
+        el.readOnly = isCurrentlyDemo;
+      });
 
       document.getElementById("friendInitial").textContent = data.friendInitial;
       document.getElementById("friendHandle").textContent = data.friendHandle;
       document.getElementById("friendDesc").textContent = data.friendDesc;
-      document.getElementById("friendReply").placeholder = data.replyPlaceholder;
 
-      baseLikes = data.likesBase;
-      isLiked = !!data.defaultLiked;
-      document.getElementById("btnLike").classList.toggle("liked", isLiked);
+      document.getElementById("staticHeart").classList.toggle("liked", !!data.liked);
       document.getElementById("igLikesText").innerHTML =
-        `<strong>${data.likesPrefix}</strong> 和其他 <strong id="likeCount">${isLiked ? baseLikes + 1 : baseLikes}</strong> 位好友說讚`;
+        `<strong>${data.likesPrefix}</strong> 和其他 <strong>${data.likesCount}</strong> 位好友說讚`;
       document.getElementById("igTimeText").textContent = data.timeText;
 
-      if (data.isDemo) {
-        // 先載入學生姓名欄，但右側示範內容使用蘇軾範本
+      if (isCurrentlyDemo) {
+        loadToken++;
         const store = readStorage();
-        if (store.student) {
-          document.getElementById("studentClass").value = store.student.cls || "";
-          document.getElementById("studentSeat").value = store.student.seat || "";
-          document.getElementById("studentName").value = store.student.name || "";
-        }
-        document.getElementById("postBody").value = data.demoPost || "";
-        document.getElementById("tag1").value = (data.demoTags && data.demoTags[0]) || "";
-        document.getElementById("tag2").value = (data.demoTags && data.demoTags[1]) || "";
-        document.getElementById("tag3").value = (data.demoTags && data.demoTags[2]) || "";
-        document.getElementById("friendReply").value = data.demoReply || "";
-        demoCanvasDirty = false;
+        document.getElementById("studentClass").value = store.student.cls || "";
+        document.getElementById("studentSeat").value = store.student.seat || "";
+        document.getElementById("studentName").value = store.student.name || "";
+
+        postEl.value = data.demoPost || "";
+        tag1El.value = (data.demoTags && data.demoTags[0]) || "";
+        tag2El.value = (data.demoTags && data.demoTags[1]) || "";
+        tag3El.value = (data.demoTags && data.demoTags[2]) || "";
+        replyEl.value = data.demoReply || "";
+        syncPrintMirrorsAndWarnings();
         drawSushiDemoScene();
       } else {
-        if (wasDemo) {
-          clearCanvas(true);
-        }
         loadDraft(key);
       }
 
@@ -1340,6 +1491,10 @@
 
     function renderSuggestTags(tags) {
       const bank = document.getElementById("tagBank");
+      if (!tags || tags.length === 0) {
+        bank.innerHTML = "";
+        return;
+      }
       bank.innerHTML = "<span>點擊可填入參考詞：</span>";
       tags.forEach(t => {
         const btn = document.createElement("button");
@@ -1352,6 +1507,7 @@
     }
 
     function fillNextTag(word) {
+      if (isCurrentlyDemo) return;
       const inputs = [
         document.getElementById("tag1"),
         document.getElementById("tag2"),
@@ -1368,70 +1524,58 @@
       saveDraft();
     }
 
-    // ===== 切換乾淨截圖模式 =====
+    // ===== 截圖模式 =====
     function toggleCaptureMode() {
       const isCapture = document.body.classList.toggle("capture-mode");
       const btn = document.getElementById("btnCapture");
       if (btn) btn.classList.toggle("active", isCapture);
-    }
 
-    // ===== 切換空白手寫版 ／ 互動模式 =====
-    function toggleHandwriteMode() {
-      const isHW = document.body.classList.toggle("handwrite-mode");
-      const btn = document.getElementById("btnMode");
-      btn.classList.toggle("active", isHW);
-      btn.textContent = isHW
-        ? "切換：互動填寫模式（打字＋手繪）"
-        : "切換：空白手寫版（LoiLoNote／列印）";
-    }
-
-    function toggleTips() {
-      const hidden = document.body.classList.toggle("hide-tips");
-      const btn = document.getElementById("btnTips");
-      btn.classList.toggle("active", !hidden);
-      btn.textContent = hidden ? "靈感小抄：關" : "靈感小抄：開";
-    }
-
-    // ===== 愛心與珍藏互動 =====
-    function toggleLike() {
-      isLiked = !isLiked;
-      document.getElementById("btnLike").classList.toggle("liked", isLiked);
-      const countEl = document.getElementById("likeCount");
-      if (countEl) {
-        countEl.textContent = isLiked ? baseLikes + 1 : baseLikes;
+      const pill = document.getElementById("captureHintPill");
+      if (captureHintTimer) clearTimeout(captureHintTimer);
+      if (pill) {
+        pill.classList.remove("faded");
+        if (isCapture) {
+          captureHintTimer = setTimeout(() => {
+            pill.classList.add("faded");
+          }, 3000);
+        }
       }
     }
 
-    function toggleSave() {
-      isSaved = !isSaved;
-      document.getElementById("btnSave").classList.toggle("saved", isSaved);
+    // ===== 同步列印鏡像與行數超限提示 =====
+    function syncPrintMirrorsAndWarnings() {
+      const postEl = document.getElementById("postBody");
+      const replyEl = document.getElementById("friendReply");
+      document.getElementById("postBodyMirror").textContent = postEl.value;
+      document.getElementById("friendReplyMirror").textContent = replyEl.value;
+
+      const postWarn = document.getElementById("postBodyWarn");
+      const replyWarn = document.getElementById("friendReplyWarn");
+      if (!isCurrentlyDemo) {
+        postWarn.classList.toggle("visible", postEl.scrollHeight > postEl.clientHeight + 4);
+        replyWarn.classList.toggle("visible", replyEl.scrollHeight > replyEl.clientHeight + 4);
+      } else {
+        postWarn.classList.remove("visible");
+        replyWarn.classList.remove("visible");
+      }
     }
 
-    function focusPost() {
-      document.getElementById("postBody").focus();
+    function printWorksheet() {
+      syncPrintMirrorsAndWarnings();
+      window.print();
     }
 
-    // ===== 觸控／滑鼠手繪 Canvas =====
-    const canvas = document.getElementById("drawCanvas");
-    const stage = document.getElementById("canvasStage");
-    const ctx = canvas.getContext("2d");
-
-    let drawing = false;
-    let penColor = "#2c2a29";
-    let penSize = 3;
-    let isEraser = false;
-    let lastX = 0;
-    let lastY = 0;
-
+    // ===== 蘇軾中秋望月示範插圖 =====
     function drawSushiDemoScene() {
       const rect = stage.getBoundingClientRect();
       const w = rect.width;
       const h = rect.height;
       if (w === 0 || h === 0) return;
 
+      ctx.save();
+      ctx.globalCompositeOperation = "source-over";
       ctx.clearRect(0, 0, w, h);
 
-      // 1. 深藍夜空漸層
       const sky = ctx.createLinearGradient(0, 0, 0, h * 0.85);
       sky.addColorStop(0, "#1c2d4a");
       sky.addColorStop(0.6, "#2c466e");
@@ -1439,7 +1583,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, w, h);
 
-      // 2. 微亮星星
       const stars = [
         [0.14, 0.16, 1.4], [0.28, 0.11, 1.1], [0.42, 0.22, 1.5],
         [0.54, 0.13, 1.0], [0.88, 0.15, 1.4], [0.92, 0.34, 1.1],
@@ -1452,7 +1595,6 @@
         ctx.fill();
       });
 
-      // 3. 中秋大圓月與柔和月暈
       const mx = w * 0.72;
       const my = h * 0.27;
       const mr = Math.min(w, h) * 0.135;
@@ -1470,21 +1612,18 @@
       ctx.fillStyle = "#fce79c";
       ctx.fill();
 
-      // 月亮裡的柔和小陰影（玉兔意象點綴）
       ctx.fillStyle = "rgba(222, 188, 108, 0.35)";
       ctx.beginPath();
       ctx.arc(mx - mr * 0.25, my - mr * 0.12, mr * 0.22, 0, Math.PI * 2);
       ctx.arc(mx + mr * 0.18, my + mr * 0.22, mr * 0.16, 0, Math.PI * 2);
       ctx.fill();
 
-      // 4. 淡雲兩朵
       ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
       ctx.beginPath();
       ctx.ellipse(w * 0.56, h * 0.35, w * 0.14, h * 0.032, 0, 0, Math.PI * 2);
       ctx.ellipse(w * 0.23, h * 0.25, w * 0.11, h * 0.026, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // 5. 層疊青墨遠山
       ctx.fillStyle = "#2b4257";
       ctx.beginPath();
       ctx.moveTo(0, h * 0.74);
@@ -1505,7 +1644,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // 6. 露台與古風木欄杆
       ctx.fillStyle = "#2b241f";
       ctx.fillRect(0, h * 0.83, w, h * 0.17);
       ctx.strokeStyle = "#6e553f";
@@ -1521,10 +1659,8 @@
       }
       ctx.stroke();
 
-      // 7. 露台上舉杯望月的蘇軾剪影（童趣插畫風）
       const px = w * 0.30;
       const py = h * 0.66;
-      // 身體衣袍
       ctx.fillStyle = "#c96a4b";
       ctx.beginPath();
       ctx.moveTo(px - 18, h * 0.85);
@@ -1533,7 +1669,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // 頭與東坡巾
       ctx.fillStyle = "#f7d7b8";
       ctx.beginPath();
       ctx.arc(px, py - 2, 11, 0, Math.PI * 2);
@@ -1549,7 +1684,6 @@
       ctx.fill();
       ctx.fillRect(px - 13, py - 12, 26, 3);
 
-      // 舉起手拿酒杯／茶杯望月
       ctx.strokeStyle = "#c96a4b";
       ctx.lineWidth = 5;
       ctx.beginPath();
@@ -1557,7 +1691,6 @@
       ctx.lineTo(px + 28, py - 2);
       ctx.stroke();
 
-      // 小酒杯
       ctx.fillStyle = "#f4e6c1";
       ctx.beginPath();
       ctx.moveTo(px + 25, py - 8);
@@ -1567,34 +1700,79 @@
       ctx.closePath();
       ctx.fill();
 
-      // 右下角水墨題字小印章感
-      ctx.fillStyle = "rgba(255, 248, 224, 0.82)";
+      ctx.fillStyle = "rgba(255, 248, 224, 0.85)";
       ctx.font = "600 12px 'BiauKai', 'DFKai-SB', serif";
       ctx.fillText("千里共嬋娟", w * 0.70, h * 0.93);
+      ctx.restore();
     }
 
+    // ===== 同步離屏備份之 resizeCanvas（解決列印與鍵盤彈出競態） =====
     function resizeCanvas() {
       const rect = stage.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
 
-      // 保留目前畫作內容
-      const snapshot = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
       const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
+      const newW = Math.round(rect.width * dpr);
+      const newH = Math.round(rect.height * dpr);
+
+      if (canvas.width === newW && canvas.height === newH) {
+        return;
+      }
+
+      let backup = null;
+      if (canvas.width > 0 && canvas.height > 0 && !isCurrentlyDemo) {
+        backup = document.createElement("canvas");
+        backup.width = canvas.width;
+        backup.height = canvas.height;
+        backup.getContext("2d").drawImage(canvas, 0, 0);
+      }
+
+      canvas.width = newW;
+      canvas.height = newH;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      if (isCurrentlyDemo && !demoCanvasDirty) {
+      if (isCurrentlyDemo) {
         drawSushiDemoScene();
-      } else if (snapshot) {
-        const img = new Image();
-        img.onload = () => {
-          ctx.drawImage(img, 0, 0, rect.width, rect.height);
-        };
-        img.src = snapshot;
+      } else if (backup) {
+        ctx.drawImage(backup, 0, 0, rect.width, rect.height);
       }
+    }
+
+    function pushUndoSnapshot() {
+      if (canvas.width === 0 || canvas.height === 0) return;
+      const snap = document.createElement("canvas");
+      snap.width = canvas.width;
+      snap.height = canvas.height;
+      snap.getContext("2d").drawImage(canvas, 0, 0);
+      undoStack.push(snap);
+      if (undoStack.length > MAX_UNDO) {
+        undoStack.shift();
+      }
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      const btn = document.getElementById("btnUndo");
+      if (btn) btn.disabled = undoStack.length === 0;
+    }
+
+    function undoCanvas() {
+      if (isCurrentlyDemo || undoStack.length === 0) return;
+      const rect = stage.getBoundingClientRect();
+      // 若堆疊最後一張就是當前狀態，再 pop 一張以回到上一步
+      if (undoStack.length > 1) {
+        undoStack.pop();
+        const prev = undoStack[undoStack.length - 1];
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        ctx.drawImage(prev, 0, 0, rect.width, rect.height);
+      } else {
+        undoStack.pop();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+      }
+      updateUndoButton();
+      saveDraft();
     }
 
     function getPointerPos(e) {
@@ -1606,29 +1784,43 @@
     }
 
     canvas.addEventListener("pointerdown", e => {
-      if (document.body.classList.contains("handwrite-mode")) return;
+      if (isCurrentlyDemo) return;
+      if (!e.isPrimary) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (penOnlyMode && e.pointerType !== "pen") return;
+
+      if (undoStack.length === 0) {
+        pushUndoSnapshot();
+      }
+
       drawing = true;
-      if (isCurrentlyDemo) demoCanvasDirty = true;
-      canvas.setPointerCapture(e.pointerId);
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
       const pos = getPointerPos(e);
       lastX = pos.x;
       lastY = pos.y;
 
+      ctx.save();
+      ctx.globalCompositeOperation = isEraser ? "destination-out" : "source-over";
       ctx.beginPath();
-      ctx.arc(pos.x, pos.y, (isEraser ? penSize * 2.2 : penSize) / 2, 0, Math.PI * 2);
-      ctx.fillStyle = isEraser ? "#fdfcf9" : penColor;
+      ctx.arc(pos.x, pos.y, (isEraser ? penSize * 2.4 : penSize) / 2, 0, Math.PI * 2);
+      ctx.fillStyle = isEraser ? "rgba(0,0,0,1)" : penColor;
       ctx.fill();
+      ctx.restore();
     });
 
     canvas.addEventListener("pointermove", e => {
-      if (!drawing) return;
+      if (!drawing || !e.isPrimary) return;
       const pos = getPointerPos(e);
+      ctx.save();
+      ctx.globalCompositeOperation = isEraser ? "destination-out" : "source-over";
       ctx.beginPath();
       ctx.moveTo(lastX, lastY);
       ctx.lineTo(pos.x, pos.y);
-      ctx.strokeStyle = isEraser ? "#fdfcf9" : penColor;
-      ctx.lineWidth = isEraser ? penSize * 2.5 : penSize;
+      ctx.strokeStyle = isEraser ? "rgba(0,0,0,1)" : penColor;
+      ctx.lineWidth = isEraser ? penSize * 2.6 : penSize;
       ctx.stroke();
+      ctx.restore();
       lastX = pos.x;
       lastY = pos.y;
     });
@@ -1637,6 +1829,7 @@
       if (!drawing) return;
       drawing = false;
       try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      pushUndoSnapshot();
       saveDraft();
     }
 
@@ -1646,60 +1839,148 @@
     function setPenColor(color, btn) {
       penColor = color;
       isEraser = false;
-      document.getElementById("btnEraser").classList.remove("active");
-      document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+      const eraserBtn = document.getElementById("btnEraser");
+      eraserBtn.classList.remove("active");
+      eraserBtn.setAttribute("aria-pressed", "false");
+      document.querySelectorAll(".swatch").forEach(s => {
+        s.classList.remove("active");
+        s.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
     }
 
     function setPenSize(size, btn) {
       penSize = size;
-      document.querySelectorAll(".brush-controls [data-size]").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".brush-controls [data-size]").forEach(b => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
     }
 
     function toggleEraser() {
       isEraser = !isEraser;
-      document.getElementById("btnEraser").classList.toggle("active", isEraser);
+      const btn = document.getElementById("btnEraser");
+      btn.classList.toggle("active", isEraser);
+      btn.setAttribute("aria-pressed", String(isEraser));
     }
 
-    function clearCanvas(skipSave) {
-      const rect = stage.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      if (isCurrentlyDemo) demoCanvasDirty = true;
-      if (!skipSave) saveDraft();
+    function togglePenOnly() {
+      penOnlyMode = !penOnlyMode;
+      const btn = document.getElementById("btnPenOnly");
+      btn.classList.toggle("active", penOnlyMode);
+      btn.setAttribute("aria-pressed", String(penOnlyMode));
     }
 
-    function clearAll() {
-      clearCanvas();
-      document.getElementById("postBody").value = "";
-      document.getElementById("friendReply").value = "";
-      document.getElementById("tag1").value = "";
-      document.getElementById("tag2").value = "";
-      document.getElementById("tag3").value = "";
-      if (currentPoem === "custom") {
-        document.getElementById("igHandle").value = "";
-        document.getElementById("igLocation").value = "";
-      }
-      if (!isCurrentlyDemo) {
-        const store = readStorage();
-        if (store.drafts) {
-          delete store.drafts[currentPoem];
+    // ===== 自訂確認視窗 =====
+    function openConfirmModal(title, body, confirmText, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = body;
+      document.getElementById("modalConfirmBtn").textContent = confirmText;
+      modalCallback = onConfirm;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+      modalCallback = null;
+    }
+
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalCallback;
+      closeConfirmModal();
+      if (typeof cb === "function") cb();
+    });
+
+    function confirmClearCanvas() {
+      if (isCurrentlyDemo) return;
+      openConfirmModal(
+        "清空這張畫布？",
+        "確定要把左邊畫好的圖全部擦掉重畫嗎？",
+        "確定清空",
+        () => {
+          const rect = stage.getBoundingClientRect();
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          pushUndoSnapshot();
+          saveDraft();
         }
-        writeStorage(store);
+      );
+    }
+
+    function confirmClearCurrent() {
+      if (isCurrentlyDemo) {
+        switchPoem("wangwei");
+        return;
       }
+      openConfirmModal(
+        "清空本頁所有內容？",
+        "這會把這首詩的畫圖、貼文、標籤和好友回覆全部清掉重寫（不會清掉班級姓名），確定要清空嗎？",
+        "確定清空本頁",
+        () => {
+          const rect = stage.getBoundingClientRect();
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          undoStack = [];
+          updateUndoButton();
+
+          document.getElementById("postBody").value = "";
+          document.getElementById("friendReply").value = "";
+          document.getElementById("tag1").value = "";
+          document.getElementById("tag2").value = "";
+          document.getElementById("tag3").value = "";
+          syncPrintMirrorsAndWarnings();
+
+          const store = readStorage();
+          if (store.drafts) {
+            delete store.drafts[currentPoem];
+          }
+          writeStorage(store);
+        }
+      );
+    }
+
+    function confirmResetAll() {
+      openConfirmModal(
+        "換下一位同學作答？",
+        "這會清空班級、座號、姓名，以及這台 iPad 上保留的所有詩作草稿，讓下一位同學重新開始。",
+        "確定全部重設",
+        () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          document.getElementById("studentClass").value = "";
+          document.getElementById("studentSeat").value = "";
+          document.getElementById("studentName").value = "";
+          const rect = stage.getBoundingClientRect();
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          undoStack = [];
+          updateUndoButton();
+          hasInitialized = false;
+          switchPoem("wangwei");
+        }
+      );
     }
 
     window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("beforeprint", syncPrintMirrorsAndWarnings);
     window.addEventListener("DOMContentLoaded", () => {
       resizeCanvas();
-      switchPoem("sushi");
+      const store = readStorage();
+      const startPoem = (store.lastPoem && POEM_DATA[store.lastPoem] && !POEM_DATA[store.lastPoem].isDemo)
+        ? store.lastPoem
+        : "wangwei";
+      switchPoem(startPoem);
+
       [
         "studentClass", "studentSeat", "studentName",
-        "igHandle", "igLocation",
         "postBody", "tag1", "tag2", "tag3", "friendReply"
       ].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener("input", saveDraft);
+        if (el) {
+          el.addEventListener("input", () => {
+            syncPrintMirrorsAndWarnings();
+            saveDraft();
+          });
+        }
       });
     });
   </script>
